@@ -22,7 +22,7 @@
 ckpts/
 **/*.book
 build
-
 ckpts/
 models/
-
+.ruff_cache
+.vscode

@@ -1,5 +1,10 @@
 # Approximate value iteration in selfplay
 
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![JAX](https://img.shields.io/badge/JAX-accelerated-FF6F00?logo=google&logoColor=white)](https://github.com/jax-ml/jax)
+[![Ruff](https://img.shields.io/badge/code%20style-ruff-261230?logo=ruff&logoColor=white)](https://docs.astral.sh/ruff/)
+[![GitHub](https://img.shields.io/badge/GitHub-Egiob%2Favi-181717?logo=github)](https://github.com/Egiob/avi)
+
 This repository contains the minimal training and evaluation implementation
 for the paper, together with the configuration files, benchmark data, solver
 packages, and MiniZero translation tests.
@@ -53,6 +58,19 @@ Evaluation configs live under `config/eval/`. Copy `config/eval/sample.toml`,
 adapt the environment and network architecture to the checkpoint, and pass
 the config filename without the `.toml` suffix. The supported modes are `dataset`, `oracle` and `head-to-head`.
 
+## Checkpoints
+
+Pre-trained Equinox checkpoints are available from the [project website](https://project.inria.fr/avigame/). Download and unzip an archive before passing its `.eqx` file to the evaluation script.
+
+| Game | Algorithm | Checkpoint |
+| --- | --- | --- |
+| Connect Four | AlphaZero (512 simulations) | [connect_four_az_n512.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/connect_four_az_n512.eqx_.zip) |
+| Connect Four | AVI | [connect_four_avi.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/connect_four_avi.eqx_.zip) |
+| Hex 7×7 | AlphaZero (512 simulations) | [hex_7x7_az_n512.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/hex_7x7_az_n512.eqx_.zip) |
+| Hex 7×7 | AVI | [hex_7x7_avi.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/hex_7x7_avi.eqx_.zip) |
+| Othello | AVI | [othello_avi.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/othello_avi.eqx_.zip) |
+| Go 9×9 | AVI | [go_9x9_avi.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/go_9x9_avi.eqx_.zip) |
+
 
 ## Datasets
 
@@ -71,7 +89,6 @@ To download the equinox checkpoints (that we translated from PyTorch).
 
 ```bash
 wget https://project.inria.fr/avigame/files/2026/08/go_9x9_az_n200.eqx_.zip
-
 wget https://project.inria.fr/avigame/files/2026/08/othello_az_n200.eqx_.zip
 ```
 
@@ -79,8 +96,6 @@ To download the original PyTorch checkpoints from MiniZero.
 
 ```bash
 wget -O- https://rlg.iis.sinica.edu.tw/papers/minizero/assets/models/go_9x9.tar.gz | tar -xz go_9x9_az_n200.pt
-
-
 wget -O- https://rlg.iis.sinica.edu.tw/papers/minizero/assets/models/othello_8x8.tar.gz | tar -xz othello_az_n200.pt
 ```
 

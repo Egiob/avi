@@ -9,7 +9,6 @@ import jax.numpy as jnp
 
 @eqx.filter_jit
 def compute_greedy_negamax(state, net, net_state, env):
-    """One-step greedy lookahead used by the C4 AVI experiment."""
     n_actions = state.legal_action_mask.shape[-1]
     next_states = jax.vmap(env.step, in_axes=(None, 0))(state, jnp.arange(n_actions))
 
