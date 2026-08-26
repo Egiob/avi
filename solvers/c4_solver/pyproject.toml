@@ -1,0 +1,14 @@
+[build-system]
+requires = ["scikit-build-core>=0.5.0", "pybind11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "c4_solver"
+version = "0.1.2"
+
+[tool.scikit-build]
+wheel.install-dir = "c4_solver"
+build-dir = "build"
+
+[tool.scikit-build.sdist]
+include = ["7x6.book"]

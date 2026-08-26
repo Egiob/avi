@@ -1,0 +1,91 @@
+title = "Go 9x9"
+
+[global]
+alg_name = "avi"
+seed = 0
+n_iter = 20000
+run_id = ""
+
+[env]
+name = "go9x9"
+gamma = 1.0
+n_actions = 82
+
+[agent]
+n_envs = 128
+n_collect_steps = 128
+
+[train]
+n_envs = 128
+n_collect_steps = 128
+lr = 3e-4
+batch_size = 256
+buffer_size = 1_000_000
+n_train_steps = 256
+greedy_epsilon = 0.3
+sample_sym = true
+
+
+[eval]
+n_random_games = 32
+n_mcts_games = 0
+n_mcts_sim = 128
+n_oracle_games = 32
+train_eval = true
+play_every_n_iter = 100
+train_eval_every_n_iter = 100
+avg_sym = false
+
+[eval.minizero]
+checkpoint = "models/minizero/go_9x9_az_n200.eqx"
+c_init = 1.25
+dirichlet_alpha = 0.3
+dirichlet_fraction = 0.25
+n_simulations = 32
+temperature = 1.0
+
+[inference]
+type = "greedy"
+
+[log]
+log_every_n_iter = 100
+save_every_n_iter = 200
+loss_subsample_rate = 64
+
+
+[net]
+arch = "conv"
+activation = "gelu"
+embed_channels = 32
+out_tanh = false
+equivariant = false
+pre_norm = false
+dtype = "bfloat16"
+
+[net.body]
+depth = 2
+channels = 256
+n_blocks = 8
+kernel_size = 3
+
+[net.head]
+depth = 2
+width = 256
+
+
+# [net]
+# arch = "dense"
+# activation = "gelu"
+# embed_dim = 256
+# out_tanh = false
+# equivariant = false
+# dtype = "bfloat16"
+
+# [net.body]
+# depth = 2
+# width = 256
+# n_blocks = 8
+
+# [net.head]
+# depth = 2
+# width = 256

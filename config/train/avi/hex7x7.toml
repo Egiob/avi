@@ -1,0 +1,77 @@
+title = "Hex"
+
+[global]
+alg_name = "avi"
+seed = 0
+n_iter = 20000
+run_id = ""
+
+[env]
+name = "hex"
+gamma = 1.0
+size = 7
+
+[train]
+n_envs = 128
+n_collect_steps = 128
+lr = 3e-4
+batch_size = 256
+buffer_size = 1_000_000
+n_train_steps = 256
+greedy_epsilon = 0.3
+sample_sym = false
+
+[eval]
+n_random_games = 32
+n_mcts_games = 32
+n_mcts_sim = 128
+play_vs_oracle = false
+train_eval = true
+play_every_n_iter = 100
+train_eval_every_n_iter = 100
+avg_sym = true
+
+
+[inference]
+type = "greedy"
+
+[log]
+log_every_n_iter = 100
+save_every_n_iter = 400
+loss_subsample_rate = 64
+
+[net]
+arch = "dense"
+activation = "gelu"
+embed_dim = 256
+out_tanh = false
+equivariant = true
+dtype = "bfloat16"
+
+[net.body]
+depth = 2
+width = 256
+n_blocks = 2
+
+[net.head]
+depth = 2
+width = 256
+
+# [net]
+# arch = "conv"
+# activation = "gelu"
+# embed_channels = 8
+# out_tanh = false
+# equivariant = false
+# pre_norm = false
+# dtype = "bfloat16"
+
+# [net.body]
+# depth = 2
+# channels = 64
+# n_blocks = 3
+# kernel_size = 3
+
+# [net.head]
+# depth = 2
+# width = 256

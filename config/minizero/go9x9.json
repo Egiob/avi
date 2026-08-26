@@ -1,0 +1,13 @@
+{
+  "network_game_name": "go",
+  "num_input_channels": 18,
+  "input_channel_height": 9,
+  "input_channel_width": 9,
+  "num_hidden_channels": 256,
+  "hidden_channel_height": 9,
+  "hidden_channel_width": 9,
+  "num_blocks": 3,
+  "action_size": 82,
+  "num_value_hidden_channels": 256,
+  "discrete_value_size": 1
+}

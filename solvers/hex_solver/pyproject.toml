@@ -1,0 +1,13 @@
+[build-system]
+requires = ["scikit-build-core>=0.5.0", "pybind11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "hex_solver"
+version = "0.1.0"
+description = "MoHex exact solver Python bindings"
+
+[tool.scikit-build]
+wheel.install-dir = "hex_solver"
+build-dir = "build"
+wheel.packages = ["hex_solver"]
