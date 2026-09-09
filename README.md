@@ -5,8 +5,8 @@
 [![Ruff](https://custom-icon-badges.demolab.com/badge/Ruff-261230.svg?logo=ruff-logo)](#)
 
 This repository contains the minimal training and evaluation implementation
-for the paper, together with the configuration files, benchmark data, solver
-packages, and MiniZero translation tests.
+for the paper, together with the configuration files, benchmark data, checkpoints and solver
+packages.
 
 ## Installation
 
@@ -17,8 +17,7 @@ pip install .
 ```
 
 Optional capabilities are available as extras: `accelerated` (Triton GPU
-kernels), `minizero` (PyTorch/TorchAX checkpoint translation), `notebook`
-(interactive visualisation), `wandb`, and `test`.
+kernels) and `test`. The `test` extra dependencies required to run the tests.
 
 JAX accelerator wheels must be installed explicitly. For an NVIDIA GPU with
 CUDA 13, install the core package and CUDA-enabled JAX with:
@@ -32,16 +31,9 @@ AlphaZero can use the pure-JAX search implementation, but the Triton kernels
 are substantially faster on NVIDIA GPUs:
 
 ```bash
-pip install '.[accelerated,test]'
+pip install '.[accelerated]'
 ```
 
-MiniZero translation uses CPU-only PyTorch; JAX remains responsible for GPU
-execution. Install the compatible PyTorch build before the extra:
-
-```bash
-pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cpu
-pip install '.[minizero,test]'
-```
 
 The C4 and Hex oracle bindings are separate native packages; install them
 from their respective directories in `solvers/` when oracle evaluation is
@@ -81,8 +73,11 @@ The supported modes are `dataset`, `oracle` and `head-to-head`.
 Examples:
 
 ```bash
-JAX_ENABLE_X64=1 python evaluate.py c4_avi models/published/connect_four_avi.eqx --mode dataset
-python evaluate.py hex7x7_avi models/hex_7x7_avi.eqx --mode dataset
+JAX_ENABLE_X64=1 python evaluate.py c4_avi models/connect_four_avi.eqx \
+  --mode dataset
+
+python evaluate.py hex7x7_avi models/hex_7x7_avi.eqx \
+  --mode dataset
 
 JAX_ENABLE_X64=1 python evaluate.py c4_avi models/connect_four_avi.eqx \
   --mode head-to-head \
@@ -113,8 +108,7 @@ Pre-trained Equinox checkpoints are available from the [project website](https:/
 | Go 9×9 | MiniZero AZ (200 simulations) | [go_9x9_az_n200.eqx_.zip](https://project.inria.fr/avigame/files/2026/08/go_9x9_az_n200.eqx_.zip) | `596f46e49482eac19d7c00f5473665009f2ee6bf81bc80bedc4a571cf6f1ff93` |
 
 
-With the released checkpoints and seed 0, useful sanity checks are C4 random
-MAE around `0.27` for AVI versus `0.49` for AZ-512, and Hex MAE around `0.23`
+With the released checkpoints and seed 0, useful sanity checks are C4 random MAE around `0.27` for AVI versus `0.49` for AZ-512, and Hex MAE around `0.23`
 for AVI versus `0.47` for AZ-512. Head-to-head scores are seed-specific: the
 paper reports aggregates across paired runs, so a single released pair need
 not equal the reported mean.
@@ -131,8 +125,17 @@ Solvers sources are located under `solvers/`. The C4 and Hex solvers are impleme
 
 ## Minizero
 
+
+
 Go(9x9) and Othello support comparison with MiniZero, as no exact oracles are
-available for these games. To validate the translation itself, download the original PyTorch checkpoints:
+available for these games. To validate the translation itself, install the test requirements and download the original PyTorch checkpoints:
+
+
+```bash
+pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cpu
+pip install '.[test]'
+```
+
 
 ```bash
 wget -O- https://rlg.iis.sinica.edu.tw/papers/minizero/assets/models/go_9x9.tar.gz \

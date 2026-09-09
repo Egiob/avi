@@ -27,14 +27,12 @@ dependencies = [
   "optax==0.2.4",
   "pgx",
   "tqdm~=4.66.0",
+  "wandb"
 ]
 
 [project.optional-dependencies]
 accelerated = ["jax-triton", "triton"]
-minizero = ["torch==2.12.1", "torchax==0.0.13"]
-notebook = ["ipython", "ipywidgets"]
-test = ["pytest"]
-wandb = ["wandb"]
+test = ["pytest", "torch==2.12.1", "torchax==0.0.13"]
 
 
 [tool.setuptools]
