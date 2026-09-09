@@ -12,7 +12,17 @@ The build requires:
 - CMake and Ninja
 - `pybind11`
 
-Install the package from the repository root with:
+The `7x6.book` opening book is not included in this repository. Download the
+full book from the
+[official Pascal Pons release](https://github.com/PascalPons/connect4/releases/tag/book)
+before building the package:
+
+```bash
+curl -L https://github.com/PascalPons/connect4/releases/download/book/7x6.book \
+  -o solvers/c4_solver/7x6.book
+```
+
+Then install the package from the repository root:
 
 ```bash
 pip install ./solvers/c4_solver
@@ -24,8 +34,8 @@ For editable development installation:
 pip install -e ./solvers/c4_solver
 ```
 
-The `7x6.book` opening book is included in the package and wheel. The solver
-raises `FileNotFoundError` if the book is missing from the installed package.
+The downloaded book is bundled into the wheel. The solver raises
+`FileNotFoundError` if the book is missing from the installed package.
 
 ## Usage
 

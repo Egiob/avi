@@ -23,7 +23,7 @@ def generate_go_openings(env):
 
 
 def generate_othello_openings(env):
-    """Generate deterministic Othello positions after three plies."""
+    """Generate the 54 unique Othello positions reachable after three plies."""
     step = jax.jit(env.step)
     current_layer = [env.init()]
     for _ in range(3):
@@ -33,7 +33,11 @@ def generate_othello_openings(env):
                 continue
             for action in np.where(state.legal_action_mask)[0]:
                 next_layer.append(step(state, jnp.asarray(action, dtype=jnp.int32)))
-        current_layer = next_layer
+        unique_states = {}
+        for state in next_layer:
+            observation_key = np.asarray(state.observation).tobytes()
+            unique_states.setdefault(observation_key, state)
+        current_layer = list(unique_states.values())
     return jax.tree.map(lambda *items: jnp.stack(items), *current_layer)
 
 
@@ -46,10 +50,19 @@ def load_c4_openings(env):
 
 def load_hex_openings(env):
     dataframe = pd.read_parquet(_data_path("hex/openings.parquet"))
+    # The file contains every opening and its 180-degree rotation. Retain the
+    # lexicographically canonical representative of each pair.
+    canonical = []
+    for sequence in dataframe.seq:
+        sequence = np.asarray(sequence, dtype=np.int32)
+        rotated = 48 - sequence
+        canonical.append(tuple(sequence.tolist()) <= tuple(rotated.tolist()))
+    dataframe = dataframe.loc[canonical].reset_index(drop=True)
+
     states = []
     for sequence in dataframe.seq:
-        sequence = np.asarray([sequence], dtype=int) + 1
-        states.append(play_moves(sequence, env))
+        moves = np.asarray(sequence, dtype=np.int32) + np.int32(1)
+        states.append(play_moves(moves, env))
     states = jax.tree.map(lambda *items: jax.numpy.stack(items), *states)
     return states, dataframe.seq.values, np.sign(dataframe.value.values)
 

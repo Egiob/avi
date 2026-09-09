@@ -10,7 +10,7 @@ def create_evaluator(env, policy, vmap_policy, config, save_dir):
         "c_init": 1.25,
         "dirichlet_alpha": 0.3,
         "dirichlet_fraction": 0.25,
-        "n_simulations": 128,
+        "n_simulations": 200,
         "temperature": 1.0,
         **evaluation.get("minizero", {}),
     }

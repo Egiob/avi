@@ -35,7 +35,8 @@ def load_hex_prediction_dataset(env):
     sequences = dataframe["sequence"].fillna("").map(lambda value: value.split(",") if value else [])
     states = []
     for sequence in sequences:
-        states.append(play_moves(np.asarray(sequence, dtype=int) + 1, env))
+        moves = np.asarray(sequence, dtype=np.int32) + np.int32(1)
+        states.append(play_moves(moves, env))
     states = jax.tree.map(lambda *items: jnp.stack(items), *states)
     return {
         "states": states,

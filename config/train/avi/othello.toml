@@ -17,7 +17,7 @@ lr = 3e-4
 batch_size = 256
 buffer_size = 1_000_000
 n_train_steps = 256
-greedy_epsilon = 0.3
+greedy_epsilon = 0.15
 sample_sym = true
 
 
@@ -36,7 +36,7 @@ checkpoint = "models/minizero/othello_az_n200.eqx"
 c_init = 1.25
 dirichlet_alpha = 0.3
 dirichlet_fraction = 0.25
-n_simulations = 128
+n_simulations = 200
 temperature = 1.0
 
 [inference]

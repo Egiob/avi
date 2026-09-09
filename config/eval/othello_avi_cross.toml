@@ -1,0 +1,46 @@
+[global]
+seed = 0
+
+[env]
+name = "othello"
+gamma = 1.0
+
+[net]
+arch = "minizero"
+activation = "gelu"
+embed_dim = 256
+out_tanh = false
+equivariant = false
+dtype = "bfloat16"
+
+[net.body]
+depth = 2
+width = 256
+n_blocks = 2
+
+[net.head]
+depth = 2
+width = 256
+
+[inference]
+type = "cross"
+temperature = 0.2
+dirichlet_alpha = 0.0
+dirichlet_fraction = 0.0
+c_init = 1.25
+n_simulations = 200
+
+[eval]
+play_vs_oracle = false
+avg_sym = false
+
+[opponent.inference]
+type = "puct"
+temperature = 0.2
+dirichlet_alpha = 0.0
+dirichlet_fraction = 0.0
+c_init = 1.25
+n_simulations = 200
+
+[opponent.net]
+arch = "minizero"

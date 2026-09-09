@@ -1,0 +1,35 @@
+[global]
+seed = 0
+
+[env]
+name = "c4"
+gamma = 1.0
+
+[net]
+arch = "dense"
+activation = "gelu"
+embed_dim = 256
+out_tanh = false
+equivariant = true
+dtype = "bfloat16"
+
+[net.body]
+depth = 4
+width = 256
+n_blocks = 4
+
+[net.head]
+depth = 2
+width = 256
+
+[inference]
+type = "puct"
+temperature = 0.2
+dirichlet_alpha = 1.0
+dirichlet_fraction = 0.05
+c_init = 3.0
+n_simulations = 512
+
+[eval]
+play_vs_oracle = true
+avg_sym = true

@@ -11,8 +11,8 @@ class AZNetDense(eqx.Module):
     body: eqx.nn.MLP
     value_head: eqx.nn.MLP
     policy_head: eqx.nn.MLP
-    equivariant: bool
     out_tanh: bool
+    equivariant: bool
 
     def __init__(
         self,

@@ -7,10 +7,14 @@ import math
 import jax
 import jax.numpy as jnp
 
+KERNELS_AVAILABLE = False
+
 try:
     import jax_triton
     import triton
     import triton.language as tl
+
+    KERNELS_AVAILABLE = True
 
     @triton.jit
     def alphazero_select_kernel(

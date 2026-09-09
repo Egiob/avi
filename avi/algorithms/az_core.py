@@ -8,7 +8,7 @@ from typing import Any, NamedTuple
 import jax
 import jax.numpy as jnp
 
-from avi.algorithms.kernels import batched_mcts_backup, batched_mcts_select
+from avi.algorithms.kernels import KERNELS_AVAILABLE, batched_mcts_backup, batched_mcts_select
 
 ROOT_INDEX = 0
 NO_PARENT = -1
@@ -206,6 +206,9 @@ def az_policy(
     value_net=None,
     value_net_state=None,
 ):
+    use_simulate_kernel = use_simulate_kernel and KERNELS_AVAILABLE
+    use_backward_kernel = use_backward_kernel and KERNELS_AVAILABLE
+
     batch_size = states.terminated.shape[0]
     batch_node = (batch_size, n_simulations + 1)
     batch_node_action = (batch_size, n_simulations + 1, env.n_actions)

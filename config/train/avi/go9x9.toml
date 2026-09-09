@@ -22,7 +22,7 @@ lr = 3e-4
 batch_size = 256
 buffer_size = 1_000_000
 n_train_steps = 256
-greedy_epsilon = 0.3
+greedy_epsilon = 0.15
 sample_sym = true
 
 
@@ -41,7 +41,7 @@ checkpoint = "models/minizero/go_9x9_az_n200.eqx"
 c_init = 1.25
 dirichlet_alpha = 0.3
 dirichlet_fraction = 0.25
-n_simulations = 32
+n_simulations = 200
 temperature = 1.0
 
 [inference]
@@ -54,38 +54,18 @@ loss_subsample_rate = 64
 
 
 [net]
-arch = "conv"
+arch = "minizero"
 activation = "gelu"
-embed_channels = 32
+embed_dim = 256
 out_tanh = false
 equivariant = false
-pre_norm = false
 dtype = "bfloat16"
 
 [net.body]
 depth = 2
-channels = 256
-n_blocks = 8
-kernel_size = 3
+width = 256
+n_blocks = 2
 
 [net.head]
 depth = 2
 width = 256
-
-
-# [net]
-# arch = "dense"
-# activation = "gelu"
-# embed_dim = 256
-# out_tanh = false
-# equivariant = false
-# dtype = "bfloat16"
-
-# [net.body]
-# depth = 2
-# width = 256
-# n_blocks = 8
-
-# [net.head]
-# depth = 2
-# width = 256

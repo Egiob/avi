@@ -139,7 +139,6 @@ def main(config_name, checkpoint_path, mode, opponent_checkpoint, output_dir, se
         raise click.ClickException(f"Evaluation config not found: {config_path}")
     config = _load_config(config_path)
     seed = config["global"]["seed"] if seed is None else seed
-    jax.config.update("jax_enable_x64", True)
     checkpoint_path = resolve_repo_path(checkpoint_path)
     output_dir = (
         output_dir
